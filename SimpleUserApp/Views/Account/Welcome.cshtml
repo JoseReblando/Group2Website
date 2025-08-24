@@ -1,0 +1,28 @@
+﻿@model IEnumerable<SimpleUserApp.Models.User>
+@{
+    ViewData["Title"] = "Welcome";
+}
+
+<h2 class="text-center">Welcome 🎉</h2>
+<p class="text-center text-white">Here are all registered users:</p>
+
+<table class="table table-bordered text-center">
+    <thead class="table-primary">
+        <tr>
+            <th>Name</th>
+            <th>Student ID</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var user in Model)
+        {
+            <tr>
+                <td>@user.Name</td>
+                <td>@user.StudentId</td>
+            </tr>
+        }
+    </tbody>
+</table>
+<div class="text-center">
+    <a href="/Account/Login" class="btn btn-danger mt-3">Logout</a>
+</div>
