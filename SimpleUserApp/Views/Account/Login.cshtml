@@ -2,20 +2,35 @@
     ViewData["Title"] = "Login";
 }
 
-<h2 class="text-center">Login</h2>
-<form method="post">
-    <div class="mb-3">
-        <input name="name" class="form-control" placeholder="Name" required />
+<div class="d-flex justify-content-center align-items-center vh-100">
+    <div class="card shadow p-4" style="width: 350px;">
+        <h2 class="text-center mb-4">Login</h2>
+        <form asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+
+            <div class="mb-3">
+                <input name="name" class="form-control" placeholder="Name" required />
+            </div>
+            <div class="mb-3">
+                <input name="password" type="password" class="form-control" placeholder="Password" required />
+            </div>
+            <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" name="rememberMe" id="rememberMe">
+                <label class="form-check-label" for="rememberMe">Remember Me</label>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Login</button>
+        </form>
+
+        @if (ViewBag.Error != null)
+        {
+            <p class="text-danger text-center mt-2">@ViewBag.Error</p>
+        }
+
+        <p class="text-center mt-3">
+            Don’t have an account? <a href="/Account/Register" class="text-decoration-none">Register</a>
+        </p>
+        <p class="text-center mt-2">
+            <a href="/Account/ForgotPassword" class="text-decoration-none">Forgot Password?</a>
+        </p>
     </div>
-    <div class="mb-3">
-        <input name="password" type="password" class="form-control" placeholder="Password" required />
-    </div>
-    <button type="submit" class="btn btn-primary w-100">Login</button>
-</form>
-@if (ViewBag.Error != null)
-{
-    <p class="text-danger text-center mt-2">@ViewBag.Error</p>
-}
-<p class="text-center mt-3">
-    Don’t have an account? <a href="/Account/Register" class="text-decoration-none">Register</a>
-</p>
+</div>
